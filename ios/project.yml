@@ -1,0 +1,89 @@
+# The Xcode project is made from this file:  cd ios && xcodegen
+# (Orbit.xcodeproj is checked in too, so XcodeGen isn't needed just to build.)
+name: Orbit
+options:
+  bundleIdPrefix: com.darkomitru
+  deploymentTarget:
+    iOS: "18.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    MARKETING_VERSION: "0.1.4"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+configFiles:
+  Debug: Config/Signing.xcconfig
+  Release: Config/Signing.xcconfig
+targets:
+  Orbit:
+    type: application
+    platform: iOS
+    sources:
+      - path: Orbit
+      - path: ../app/src/main/assets/orbit_neck.bin   # the same neck firmware the Android app carries
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.darkomitru.orbit
+        PRODUCT_NAME: Orbit
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Orbit/Info.plist
+    info:
+      path: Orbit/Info.plist
+      properties:
+        CFBundleDisplayName: Orbit
+        CFBundleLocalizations: [en, de]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        UILaunchScreen:
+          UIColorName: LaunchBlack
+        UIRequiresFullScreen: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight, UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown]
+        UIStatusBarHidden: true
+        UIUserInterfaceStyle: Dark
+        ITSAppUsesNonExemptEncryption: false
+        CFBundleURLTypes:
+          - CFBundleURLName: com.darkomitru.orbit
+            CFBundleURLSchemes: [orbit-companion]
+        NSCameraUsageDescription: Orbit sees where you are so its eyes can follow you, and takes a photo only when you ask it to look at something. Faces are recognised on this iPhone only.
+        NSMicrophoneUsageDescription: Orbit listens for its name on this iPhone, and sends your voice to the AI you chose only during a conversation.
+        NSSpeechRecognitionUsageDescription: Used on this iPhone to hear your own wake phrase, and to understand you when the AI you chose reads text.
+        NSBluetoothAlwaysUsageDescription: Orbit moves its optional pan and tilt neck over Bluetooth.
+        NSCalendarsFullAccessUsageDescription: Orbit reads today's events so it can go over your day and remind you before they start. They stay on this iPhone unless you talk about them.
+        NSAppleMusicUsageDescription: Orbit plays and controls music from your library when you ask.
+        NSLocalNetworkUsageDescription: Orbit connects to Orbit Desk, NOVA, Ollama and other Orbits on your own Wi-Fi.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSExceptionDomains:            # a NOVA server reached over Tailscale, which encrypts by itself
+            100.64.0.0/10:
+              NSExceptionAllowsInsecureHTTPLoads: true
+  OrbitTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [OrbitTests]
+    dependencies:
+      - target: Orbit
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.darkomitru.orbit.tests
+schemes:
+  Orbit:
+    build:
+      targets:
+        Orbit: all
+        OrbitTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets: [OrbitTests]

@@ -1,0 +1,4 @@
+# Your own signing team, and Xcode's own files
+Config/Local.xcconfig
+xcuserdata/
+DerivedData/

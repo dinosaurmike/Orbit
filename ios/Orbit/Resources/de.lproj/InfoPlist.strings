@@ -1,0 +1,8 @@
+/* What iOS shows when Orbit asks for permission. */
+"NSCameraUsageDescription" = "Orbit sieht, wo du bist, damit seine Augen dir folgen können, und macht nur dann ein Foto, wenn du es bittest, etwas anzusehen. Gesichter werden nur auf diesem iPhone erkannt.";
+"NSMicrophoneUsageDescription" = "Orbit hört auf diesem iPhone auf seinen Namen und sendet deine Stimme nur während eines Gesprächs an die KI, die du gewählt hast.";
+"NSSpeechRecognitionUsageDescription" = "Damit hört Orbit auf diesem iPhone dein eigenes Weckwort und versteht dich, wenn die gewählte KI Text liest.";
+"NSBluetoothAlwaysUsageDescription" = "Orbit bewegt über Bluetooth seinen optionalen Neck.";
+"NSCalendarsFullAccessUsageDescription" = "Orbit liest die heutigen Termine, um deinen Tag durchzugehen und dich rechtzeitig zu erinnern. Sie bleiben auf diesem iPhone, außer du sprichst mit Orbit darüber.";
+"NSAppleMusicUsageDescription" = "Orbit spielt und steuert Musik aus deiner Mediathek, wenn du darum bittest.";
+"NSLocalNetworkUsageDescription" = "Orbit verbindet sich in deinem WLAN mit Orbit Desk, NOVA, Ollama und anderen Orbits.";

@@ -1,213 +1,283 @@
-# Orbit
+<p align="center">
+  <img src="docs/readme/hero.webp" alt="Orbit: the AI desk companion, now native on iPhone" width="100%">
+</p>
 
-![Orbit: an open-source AI desk companion](docs/images/orbit-header.gif)
+<p align="center">
+  <a href="https://www.swift.org/"><img alt="Swift 6" src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white"></a>
+  <a href="ios/README.md"><img alt="iOS 18 or newer" src="https://img.shields.io/badge/iOS-18%2B-000000?logo=apple&logoColor=white"></a>
+  <a href="#orbit-on-android"><img alt="Android 9 or newer" src="https://img.shields.io/badge/Android-9%2B-3DDC84?logo=android&logoColor=white"></a>
+  <a href="ios/docs/PROVIDERS.md"><img alt="Six AIs to choose from" src="https://img.shields.io/badge/AIs-6-00B8D4"></a>
+  <a href="neck/NECK_SETUP.md"><img alt="ESP32 neck, optional" src="https://img.shields.io/badge/ESP32-neck%20(optional)-E7352C?logo=espressif&logoColor=white"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-FF2BD6.svg"></a>
+</p>
 
-[![Build and test](https://github.com/dinosaurmike/Orbit/actions/workflows/android.yml/badge.svg)](https://github.com/dinosaurmike/Orbit/actions/workflows/android.yml)
-[![Latest release](https://img.shields.io/github/v/release/dinosaurmike/Orbit)](https://github.com/dinosaurmike/Orbit/releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+<p align="center">
+  <a href="#quick-start"><b>Install on iPhone</b></a>
+  &nbsp;·&nbsp;
+  <a href="#orbit-on-android"><b>Android app</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://youtu.be/iJuS2ayV5mY"><b>Watch the original</b></a>
+  &nbsp;·&nbsp;
+  <a href="docs/BUILD_YOUR_OWN.md"><b>Build your own</b></a>
+</p>
 
-**An open-source AI desk companion. An old Android phone becomes its face.**
+<br>
 
-Orbit is a pair of glowing holographic eyes living on a phone on your desk. It watches you when
-you're there, gets up to its own little things when you're not, and when you talk to it, it
-talks back (Google's Gemini Live, with your own free key). It remembers you, has a hobby it
-studies a bit each day, and grows into a friendship over weeks. Add a $70 pan/tilt neck and it
-physically turns to look at you.
+Most assistants live in a window you have to open. Orbit sits on your desk.
+It watches you when you're there, gets up to its own little things when you're
+not, and when you talk to it, it talks back.
 
-No subscription. No company servers. If this project vanished tomorrow, your Orbit would keep
-working.
+**Orbit is a pair of glowing eyes on a phone**, with a memory, moods and a hobby.
+This repository adds a native iPhone version, written in Swift and SwiftUI with
+no third-party packages, next to the original Android app by
+[Mike Warren](https://github.com/dinosaurmike). You choose the AI and bring your
+own key or account. There is no Orbit server in between.
 
-[![Watch Orbit in action on YouTube](docs/images/orbit-video.jpg)](https://youtu.be/iJuS2ayV5mY)
+<p align="center">
+  <img src="docs/readme/tour.webp" alt="Orbit's eyes following you, listening, thinking, talking, smiling, winking, showing the weather, counting down a timer, glowing blue for a coding agent and falling asleep" width="100%">
+</p>
+
+## Quick start
+
+You need a Mac with Xcode 26 or newer, an Apple developer account, and an iPhone
+with iOS 18 or newer and Developer Mode switched on.
+
+```bash
+git clone https://github.com/darkooom/Orbit-iOS.git
+cd Orbit-iOS/ios
+open Orbit.xcodeproj
+```
+
+Choose your own signing team, pick your iPhone and press <kbd>▶</kbd>. A short set-up asks for the AI,
+the microphone, the camera and your name; every step can be skipped. Signing and
+installing from the terminal are explained in the [iOS guide](ios/README.md).
+
+| On the eyes | What happens |
+| --- | --- |
+| Tap | Talk, or stop |
+| Double tap | Sleep, or wake |
+| Press and hold | Settings |
+| Swipe across | Next or previous song while music plays; otherwise a stroke |
+
+## What's inside
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <b>Eyes that feel alive</b><br>
+      Holographic rings drawn in code. They follow your face, blink, daydream, sneeze, smile back and fall asleep.
+    </td>
+    <td width="50%" valign="top">
+      <b>The AI you already have</b><br>
+      Gemini Live, Claude, ChatGPT, NVIDIA, Ollama or your own NOVA server. Switch in the settings, no rebuild.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <b>A voice you like</b><br>
+      Gemini speaks for itself. The others speak through ElevenLabs, or the iPhone's own voice when there is no key.
+    </td>
+    <td valign="top">
+      <b>Senses that stay on the phone</b><br>
+      Face tracking, household faces, hand signs and the "Orbit" wake word run on the iPhone with Vision and Core ML.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <b>News from your coding agents</b><br>
+      Claude Code, Codex, Cursor or any script can tell Orbit it is done or needs you, through <a href="desk/README.md">Orbit Desk</a> or a webhook.
+    </td>
+    <td valign="top">
+      <b>A body, if you want one</b><br>
+      Two servos and an ESP32 turn the phone towards you over Bluetooth. Everything else works without it.
+    </td>
+  </tr>
+</table>
+
+## Meet Orbit
+
+### It says a lot without words
+
+These pictures are drawn by the app's own code, with the scan lines switched off.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/readme/listening.webp" alt="Two large round eyes, wide open" width="100%">
+      <p align="center"><b>Listening</b><br><sub>The eyes open up and move with your voice</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/readme/thinking.webp" alt="Narrowed eyes looking up to the side" width="100%">
+      <p align="center"><b>Thinking</b><br><sub>Looks away, with a small comet in the corner</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <img src="docs/readme/love.webp" alt="Both eyes as happy arches" width="100%">
+      <p align="center"><b>Happy</b><br><sub>The AI picks expressions while it talks</sub></p>
+    </td>
+    <td valign="top">
+      <img src="docs/readme/curious.webp" alt="One eye higher and larger than the other" width="100%">
+      <p align="center"><b>Curious</b><br><sub>Head tilted, one eye bigger than the other</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <img src="docs/readme/weather.webp" alt="A rain cloud in one eye, 14 degrees with high and low in the other" width="100%">
+      <p align="center"><b>Weather</b><br><sub>Ask, and the forecast fills the eyes</sub></p>
+    </td>
+    <td valign="top">
+      <img src="docs/readme/timer.webp" alt="A ring draining around one eye and a green glow around the screen" width="100%">
+      <p align="center"><b>Timers</b><br><sub>A ring drains around one eye, the edge glows green</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <img src="docs/readme/agent.webp" alt="Round eyes with a blue glow around the screen" width="100%">
+      <p align="center"><b>An agent needs you</b><br><sub>A blue edge until Orbit has told you</sub></p>
+    </td>
+    <td valign="top">
+      <img src="docs/readme/asleep.webp" alt="Closed eyes with floating Zs" width="100%">
+      <p align="center"><b>Asleep</b><br><sub>Dims and drifts, to spare the screen</sub></p>
+    </td>
+  </tr>
+</table>
+
+### Settings made for a phone lying sideways
+
+Pages on the left, the chosen one on the right, in English and German.
+
+<p align="center">
+  <img src="docs/readme/settings.webp" alt="Four settings pages on iPhones: choosing the AI, the look of the eyes, privacy, and Orbit's character" width="100%">
+</p>
+
+## Bring your own AI
+
+| AI | What you need | Web search |
+| --- | --- | --- |
+| **Gemini Live** | A [Gemini key](https://aistudio.google.com/apikey); hears and speaks by itself | Yes |
+| **Claude** | A key from the [Claude Console](https://platform.claude.com/settings/keys) | Yes |
+| **ChatGPT** | Your ChatGPT account, no key (OpenAI's sign-in is still a preview) | Yes |
+| **NVIDIA** | A key from [build.nvidia.com](https://build.nvidia.com/settings/api-keys) | No |
+| **Ollama** | The address of your computer, or an Ollama cloud key | No |
+| **NOVA** | Your own Hermes server | Its own tools |
+
+With every AI but Gemini, the iPhone turns your speech into text and speaks the
+answer. Default models, plan credit and Ollama on a Mac are covered in
+[The AIs](ios/docs/PROVIDERS.md); your own server is covered in [NOVA](ios/docs/NOVA.md).
 
 ## How it works
 
 ```mermaid
 flowchart LR
-  phone["<b>Android phone</b><br/>Kotlin app<br/>eyes · face tracking<br/>wake word · memory"]
-  gem["<b>Gemini Live API</b><br/>speech in, voice out,<br/>tool calls"]
-  esp["<b>ESP32 neck</b><br/>Bluetooth LE peripheral"]
-  servo["<b>Pan / tilt servos</b>"]
-  desk["<b>Orbit Desk</b> (optional)<br/>on your computer<br/>screenshots · agent news"]
-  agents["<b>Your coding agents</b><br/>Antigravity · Cursor · Codex<br/>Claude Code · scripts"]
-  phone <-- "WebSocket: mic 16 kHz up, voice 24 kHz down" --> gem
-  phone -- "BLE: M pan tilt, ~30/s" --> esp
-  esp -- "eased PWM" --> servo
-  agents -- "MCP · hooks · command line" --> desk
-  phone <-- "home network: news, screenshots" --> desk
+    P["Phone<br/>eyes · face tracking<br/>wake word · memory"] <--> AI["The AI you chose"]
+    P -- "text" --> V["ElevenLabs<br/>optional"]
+    P -- "Bluetooth" --> N["ESP32 neck<br/>optional"]
+    A["Coding agents<br/>and scripts"] --> D["Orbit Desk<br/>on your computer"]
+    D <-- "home network" --> P
+    A -- "webhook, iPhone only" --> P
 ```
 
-- **The phone does everything it can locally.** Face tracking (ML Kit), the wake word (a small model
-  trained just for its name, run with ONNX Runtime; [how it was made](tools/wakeword/README.md)), the
-  eyes, memory, timers and reminders all run on the phone. Camera images never leave it unless you ask Orbit
-  to look at something.
-- **Gemini Live is the voice.** Each conversation is one WebSocket to the Gemini Live API: microphone
-  audio streams up at 16 kHz and Orbit's voice streams back at 24 kHz, so you can interrupt it. Gemini
-  calls the app's tools to change its expression, set timers and reminders, check the weather
-  (Open-Meteo), search the web, take a photo or turn to look at your screen.
-- **The neck is a tiny Bluetooth LE peripheral.** The phone turns your face position into servo angles
-  and sends short text lines (`M <pan> <tilt>`, about 30 a second while moving). The ESP32 eases each
-  move (35% of the gap every 20 ms, at most 220°/s) and drives two hobby servos. Any BLE gadget that
-  speaks the [neck protocol](docs/NECK_PROTOCOL.md) can be Orbit's body.
-- **Your coding agents can reach it.** [Orbit Desk](desk/README.md), a small Python program on your
-  computer, is an MCP server (and a command, and a local web endpoint), so any agent can tell you
-  it's done or needs you. The phone keeps one long-poll request open to it, so news arrives
-  instantly, and reports whether you're at your desk, so news waits until you're back.
-- **No Orbit servers.** Your phone talks straight to Google with your own key; there is no backend to
-  shut down.
-
-## What it does
-
-**Feels alive**
-- Holographic eyes (drifting cyan/magenta fringes, glow, rainbow sheen, CRT scan lines), or a
-  plain classic style. All adjustable, with a live preview, and shareable as a text code.
-- Follows your face (on the phone; camera images never leave it), with tiny eye flicks like real eyes.
-- Moods you can read: listening, thinking, talking, dozing, asleep (breathing, floating z's).
-- Little habits: slow blinks, stretches, sneezes, hiccups, a double-take when you come back,
-  jumping at a loud noise, glancing at movement, chasing a firefly, daydreaming about its hobby.
-- Its own sounds, synthesized in code: a whoosh at start-up, chirps, chimes, a sleepy sigh.
-- Smiles back when you smile; purrs when you stroke its eyes; waves back when you wave
-  (and reacts to 👍 👎 ✌ 🤟, or goes quiet at a "shh" finger); bobs along to music.
-- Birthday confetti, Christmas snow, a Halloween glow.
-- The screen's edge glows a color when it matters: green for a timer, amber for a reminder,
-  violet while you focus, blue when a coding agent is waiting for you, red when it isn't listening. A clear "offline" sign when the internet's down.
-
-**Talks with you**
-- Tap, or say **"Orbit"** / **"Orby"** (its own wake word model, on the phone, reacting the moment
-  you finish its name), and it answers "Yes?" straight away. Interrupt it any time.
-- Gemini picks expressions as it talks: happy arches, surprise, a nod, a wink…
-- "What am I holding?" (front camera), "what's on my desk?" (looks down), and "what do you think of
-  this?" (it **turns to your computer screen** and looks with its back camera, since it's facing
-  you; nothing to install on the computer, or use the optional [Orbit Desk](desk/README.md) for
-  crisp text). Only when you ask.
-- Reminders and timers, shown as a ring draining around one eye; focus sessions ("help me focus
-  for 25 minutes"); your calendar's day, with a heads-up ring before each event.
-- Knows who's who: learns the faces of your household (on the phone) and greets each by name.
-- "What did we do this week?": a little recap of your moments together.
-- Weather when you ask ("will it rain later?", "what about Saturday?"): it says it once, with the
-  high and low and roughly when, while its eyes zoom in to show an animated weather icon in one eye
-  and the temperature in the other. It asks your town once and remembers it; °C or °F.
-- Messages for your household: "tell Sarah dinner's ready", and it passes it on when it sees her
-  (or she asks), then tells you she got it.
-- Knows the time and can search the web.
-
-**Works with your coding agents**
-- When Antigravity, Cursor, Codex, Claude Code or any script on your computer finishes, gets stuck
-  or needs your decision, Orbit looks at you and says so: "Codex is done: all tests pass."
-- Away from your desk? It keeps the news and tells you when it sees you back. A blue glow means an
-  agent is waiting on you.
-- Works with any agent: an MCP server, hooks, a command, or a local web request
-  ([set-up](desk/README.md#coding-agents)). Agents can only send short news and reactions: never
-  photos, sound or your screen.
-
-**Plays your music**
-- "Play some jazz", "something to focus to", "play rain": internet radio and its own soundscapes
-  (rain, ocean, fire, brown noise, ambient…) work with no account at all.
-- Specific songs and your playlists from your own music service (Spotify, YouTube Music, Amazon
-  Music, Apple Music, Deezer, Tidal, Pandora, SoundCloud): sign in to its app on the phone and
-  link it in three taps. "Skip", "who's this?", "stop the music in 30 minutes".
-- Its eyes take on the album's colours, bob and sway to the beat, and half-close for slow songs.
-- The music dips while you talk to it. Swipe across the eyes to skip, thumbs up to like.
-- Need quiet fast? Tap it, hold up a hand, or cover its eyes: everything stops.
-
-**Grows with you**
-- Remembers you (notes on the phone you can see, edit or wipe), and keeps a one-line diary of
-  your conversations, so it can pick up where you left off ("how did the build go?").
-- Has a hobby, does a little homework each day, keeps a journal, and tells you about it.
-- Remembers when you met; celebrates a week, a month, 100 days.
-- Gentle nudges: a stretch after two hours at the desk, bed when it's late.
-
-**Feels like a device, not an app**
-- Appliance mode: starts when the phone turns on, stays pinned on screen, comes back by itself
-  after a problem.
-- Its own sound signature, a spinning comet in the corner while it thinks, eyes that lift with
-  each syllable as it talks, and plain-spoken errors that retry by themselves.
-
-**With a neck, it watches you like a dog would**
-- Keeps your face centred when you're near, keeps a looser eye on you across the room, and glances
-  away now and then. Loses you? It looks the way you went, turns toward movement, and scans the room.
-- "Look to your left", "face me", "look over there and tell me what you see".
-- Gentle, natural moves: a soft start, unhurried drifting, a bow when it falls asleep.
-- Neck firmware updates over Bluetooth from the app, in one tap.
-
-**Looks after itself (and you)**
-- Dozes when nobody's around (burn-in protection), rests when the phone is warm.
-- A live status page with check marks: internet, key, camera, neck, battery, temperature.
-- **Sleep:** double-tap or say "goodnight"; it wakes by itself when it sees you come back.
-  **Privacy mode:** say "privacy mode" and the camera and microphone switch fully off.
-
-## What you need
-
-- An Android phone or tablet, **Android 9 or newer**. An old one is perfect.
-- A **free Gemini API key**: <https://aistudio.google.com/apikey>
-- Optional: a [pan/tilt neck](neck/NECK_SETUP.md) (about $80 in parts), so it can turn to look
-  at you and your screen.
-
-## Install
-
-1. Download the latest `.apk` from this repository's **Releases** page and open it on the phone
-   (allow installing from your browser or files app when asked).
-2. Open **Orbit** and allow the camera and microphone. It wakes up for the first time.
-3. A short welcome setup walks you through a free Gemini key, its name and voice, and
-   appliance mode (every step can be skipped).
-4. Tap the eyes, or say "Hey Orby", and talk.
-
-Tip: run it plugged in, sideways (landscape), at about eye height.
-
-| On the eyes | Does |
-|---|---|
-| **•** Tap | Start or end a conversation |
-| **••** Double-tap | Sleep / wake (camera and microphone fully off while asleep) |
-| **—** Long-press | Settings |
-
-## Make your own
-
-Orbit is meant to be built on, remixed, and given a body of your own:
-
-- **[Build your own Orbit](docs/BUILD_YOUR_OWN.md)**: from phone-only (free) to neck and enclosure.
-- **[Neck protocol](docs/NECK_PROTOCOL.md)**: any Bluetooth LE gadget that understands a few
-  text commands can be Orbit's body.
-- **[Contributing](CONTRIBUTING.md)**: add an expression, an idle habit, a sound, a personality.
-- **Share your look:** Settings → Eyes → **Copy my look** gives a line of text anyone can paste.
-- Show off your build in **Discussions → Show your Orbit**.
+Eyes, tools, memory and interrupting don't know which AI is talking. A new one
+that reads and writes text implements two small protocols; the
+[architecture](ios/docs/ARCHITECTURE.md) shows where.
 
 ## Privacy
 
-Face tracking, the wake word and memory stay on the phone. Your voice goes to Gemini only during
-a conversation. Photos and screen pictures are taken only when you ask (or, if you switch it on,
-one hello photo a day). Full details: [docs/PRIVACY.md](docs/PRIVACY.md).
+- **Keys and sign-ins** stay in the iPhone's Keychain, on that device only. None are in this repository.
+- **Faces and the wake word** are recognised on the phone. Those camera pictures and sounds are never stored or sent.
+- **Photos** go to your AI when you ask Orbit to look, or once a day if you switch on the daily glance.
+- **Conversations** go to the AI you chose. If you use ElevenLabs, the answers go there to be spoken.
+- **Weather** comes from Open-Meteo, which is asked about the town you set.
+- **Memories** stay on the phone, out of backups, and can be deleted in the settings.
 
-## Building from source
+The Android app's details are in [docs/PRIVACY.md](docs/PRIVACY.md).
 
-1. Install **Android Studio** and open this project.
-2. Optional, for testing: put `GEMINI_API_KEY=your_key` in `local.properties`. It's only built
-   into *debug* builds, never release builds. **Never commit `local.properties`.**
-3. Click **Run**.
-4. Run the unit tests with `./gradlew testDebugUnitTest` (or right-click `app/src/test` → **Run Tests**).
+## Where the iPhone version stands
 
-Every push to GitHub runs the unit tests, builds the app, runs Android Lint and scans the whole
-history for leaked keys ([the workflow](.github/workflows/android.yml)); that's the **Build and
-test** badge at the top.
+It is young. Unit and integration tests pass, using stand-in servers for the AIs, and
+the app installs and starts on an iPhone 16.
 
-Changing what Orbit is told? The [behaviour bench](tools/behavior/README.md) runs its real
-instructions against Gemini several times per scenario and reports pass rates (nightly too, once
-a `GEMINI_API_KEY` secret is added). An [optional LLM judge](tools/behavior/README.md#optional-llm-judge)
-can flag replies that slip through the word checks, such as inventing an object in a dark photo.
+- [x] Eyes, settings, memory, tools and all six AI connections built and tested by machine
+- [x] Signed build installed and started on a real iPhone
+- [ ] Conversations with real keys, a real ChatGPT sign-in and a real ElevenLabs voice
+- [ ] Camera, wake word across a room, echo and heat on a real iPhone
+- [ ] The neck and its firmware update with real hardware
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for a tour of the code.
+The full list is in [Tested, and still to test](ios/docs/TESTING.md).
 
-## Built with
+<details>
+<summary><b>What iOS doesn't allow</b></summary>
 
-[Gemini Live API](https://ai.google.dev/gemini-api/docs/live) ·
-[ML Kit face detection](https://developers.google.com/ml-kit/vision/face-detection) ·
-[CameraX](https://developer.android.com/media/camera/camerax) ·
-[Vosk](https://alphacephei.com/vosk/) (Apache 2.0) · [OkHttp](https://square.github.io/okhttp/) ·
-Jetpack Compose · [Open-Meteo](https://open-meteo.com/) · ESP32 / Arduino
+<br>
 
-## Who made it
+- Orbit works while it is on the screen. In the background, iOS stops the camera, the wake word and the neck.
+- It can't start by itself after a restart. Guided Access keeps it on the screen.
+- It can steer Apple's Music app, but no other music app, and it can't change the system volume.
 
-Orbit was created by **Mike Warren** ([@dinosaurmike](https://github.com/dinosaurmike)) and is
-open source, so it's also made by everyone who contributes. Thank you!
+Everything side by side: [Android and iOS](ios/docs/FEATURE_MATRIX.md).
 
-## License
+</details>
 
-MIT. See [LICENSE](LICENSE). Build it, change it, sell your neck kits; just keep the license notice.
+## Orbit on Android
+
+The original, and the more complete of the two. An old phone with Android 9 or
+newer is perfect.
+
+1. Download the latest `.apk` from the [original project's releases](https://github.com/dinosaurmike/Orbit/releases/latest) and open it on the phone.
+2. Allow the camera and microphone.
+3. Follow the welcome set-up; it helps you get a free [Gemini key](https://aistudio.google.com/apikey).
+
+Everything it can do, and how it works inside: [Orbit on Android](docs/ANDROID.md).
+
+<details>
+<summary><b>Build it from source</b></summary>
+
+<br>
+
+Open this folder in Android Studio and press **Run**. For testing you can put
+`GEMINI_API_KEY=your_key` in `local.properties`; it is only built into debug
+builds. Never commit that file.
+
+```bash
+./gradlew testDebugUnitTest
+```
+
+If you change what Orbit is told, the [behaviour bench](tools/behavior/README.md)
+runs its instructions against Gemini and reports pass rates.
+
+</details>
+
+## Project structure
+
+```text
+ios/                 The iPhone app
+├── Orbit/           Face, Audio, Vision, Talk, Neck, Life, Agents, UI
+├── OrbitTests/      Unit and integration tests
+└── docs/            Architecture, AIs, NOVA, feature matrix, testing
+app/                 The Android app (Kotlin, Jetpack Compose)
+desk/                Orbit Desk: agent news and screenshots from your computer
+neck/                ESP32 firmware, parts and wiring
+tools/               Wake word training, behaviour bench, releases
+docs/                Build guide, neck protocol, privacy
+```
+
+| Command, in `ios/` | What it does |
+| --- | --- |
+| `xcodegen` | Rebuild the Xcode project after adding files |
+| `Tools/install_on_iphone.sh` | List your iPhones; with a UDID: build, sign, install and open |
+| `Tools/integration_tests.sh "iPhone 17"` | Test against Orbit Desk and stand-in AI servers |
+
+## Contributing
+
+Add an expression, a sound, an AI or a whole new body: start with
+[CONTRIBUTING.md](CONTRIBUTING.md) and the [neck protocol](docs/NECK_PROTOCOL.md).
+Please report vulnerabilities as described in [SECURITY.md](SECURITY.md), not in a public issue.
+
+## Credits and license
+
+Orbit was created by **Mike Warren** ([@dinosaurmike](https://github.com/dinosaurmike)) and
+everyone who contributes to [the original project](https://github.com/dinosaurmike/Orbit).
+The iPhone version keeps its look, its character and its license.
+
+[MIT](LICENSE). Build it, change it, give it a body; just keep the license notice.

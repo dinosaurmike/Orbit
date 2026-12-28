@@ -1,0 +1,4 @@
+// Who signs the app. To use your own Apple team, create Config/Local.xcconfig (git-ignored) with:
+//   DEVELOPMENT_TEAM = YOURTEAMID
+DEVELOPMENT_TEAM = DF2W66DL4L
+#include? "Local.xcconfig"
