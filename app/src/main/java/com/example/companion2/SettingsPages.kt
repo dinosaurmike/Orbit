@@ -205,6 +205,13 @@ fun OrbitPage(
     }
 
     MoreOptions("Talking") {
+        SettingTitle("Language", "The language Orbit speaks by default (e.g. English, French, Spanish).")
+        OutlinedTextField(
+            value = settings.language,
+            onValueChange = { settings.language = it },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
         SettingTitle("Personality, in words", "Change the words if you like. Takes effect from the next conversation.")
         OutlinedTextField(
             value = settings.personality,
