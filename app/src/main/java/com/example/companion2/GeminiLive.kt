@@ -28,12 +28,17 @@ const val TRUTHFUL = "Be truthful, always. Never guess, invent, assume or fill i
 
 // Speaks English unless asked, without ever announcing it (it once said "I only speak English
 // unless prompted" out of the blue, after hearing a noise as you walked in)
-const val LANGUAGE_RULE = "Always speak English, unless the person clearly asks for another language " +
-    "(for example \"say that in Spanish\" or \"let's speak French\"); go back to English when they " +
-    "ask, or when the conversation ends. Never switch language on your own. Follow this silently: " +
-    "never mention it, and never say which languages you speak unless they ask. If what you hear is " +
-    "unclear or sounds like another language, don't comment on that: if they were talking to you, " +
-    "just ask them to say it again; otherwise stay quiet."
+// Speaks the configured language unless asked, without ever announcing it (it once said
+// "I only speak English unless prompted" out of the blue, after hearing a noise as you walked in)
+fun languageRule(language: String): String {
+    val lang = language.trim().ifBlank { "English" }
+    return "Always speak $lang, unless the person clearly asks for another language " +
+        "(for example \"say that in Spanish\" or \"let's speak French\"); go back to $lang when they " +
+        "ask, or when the conversation ends. Never switch language on your own. Follow this silently: " +
+        "never mention it, and never say which languages you speak unless they ask. If what you hear is " +
+        "unclear or sounds like another language, don't comment on that: if they were talking to you, " +
+        "just ask them to say it again; otherwise stay quiet."
+}
 
 // Who it answers, and keeping its instructions to itself
 const val QUIET_RULES = "Only answer speech that's clearly said to you. Background sounds, footsteps, " +
@@ -1033,7 +1038,7 @@ class GeminiLive(
                     "straight away. If they haven't asked anything yet, wait quietly for them to."
             )
         }
-        append("\n\n$LANGUAGE_RULE")
+        append("\n\n${languageRule(settings.language)}")
         append("\n\n$QUIET_RULES")
         val now = ZonedDateTime.now()
             .format(DateTimeFormatter.ofPattern("EEEE d MMMM yyyy, h:mm a (zzzz)", Locale.getDefault()))
