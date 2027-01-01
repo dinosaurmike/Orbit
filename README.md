@@ -142,6 +142,8 @@ flowchart LR
 - Optional: a [pan/tilt neck](neck/NECK_SETUP.md) (about $80 in parts), so it can turn to look
   at you and your screen.
 
+  *On iPhone? See [Community ports](#community-ports) for a community Swift port.*
+
 ## Install
 
 1. Download the latest `.apk` from this repository's **Releases** page and open it on the phone
@@ -169,6 +171,10 @@ Orbit is meant to be built on, remixed, and given a body of your own:
 - **[Contributing](CONTRIBUTING.md)**: add an expression, an idle habit, a sound, a personality.
 - **Share your look:** Settings → Eyes → **Copy my look** gives a line of text anyone can paste.
 - Show off your build in **Discussions → Show your Orbit**.
+
+## Community ports
+
+* **iPhone / iOS:** Looking for an iPhone version? Check out [@darkooom](https://github.com/darkooom)'s native Swift port at [darkooom/Orbit-iOS](https://github.com/darkooom/Orbit-iOS).
 
 ## Privacy
 
