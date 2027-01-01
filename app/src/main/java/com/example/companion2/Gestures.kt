@@ -45,6 +45,9 @@ class Gestures(private val context: Context, private val settings: Settings) {
                     .build()
                 recognizer = GestureRecognizer.createFromOptions(context, options)
                 status = "Ready · try a wave or a thumbs up"
+            } catch (e: UnsatisfiedLinkError) {
+                Log.w("Orbit", "Hand gestures unavailable on this CPU architecture", e)
+                status = "Hand gestures aren't supported on this device (requires 64-bit ARM)"
             } catch (e: Exception) {
                 Log.e("Orbit", "Gesture setup failed", e)
                 status = "Couldn't set up hand gestures: ${e.message ?: e.javaClass.simpleName}"
