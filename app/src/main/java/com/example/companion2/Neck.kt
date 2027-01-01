@@ -126,8 +126,9 @@ class Neck(
     @Volatile private var voiceAimUntil = 0L
     private var lastSentAt = 0L
 
-    // Called about 30 times a second; dt is the seconds since the last call
+     // Called about 30 times a second; dt is the seconds since the last call
     fun step(dt: Float) {
+        if (!isEnabled) return
         val now = System.currentTimeMillis()
         val range = settings.panRange
         if (mood != lastMood) {
