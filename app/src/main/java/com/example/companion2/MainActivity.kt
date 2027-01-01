@@ -782,12 +782,14 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        neck.isEnabled = true
         pinIfWanted()
         player.start()  // in case music access was just allowed
     }
 
     override fun onStop() {
         super.onStop()
+        neck.isEnabled = false
         mic.stop()
         gemini.stop()
     }
