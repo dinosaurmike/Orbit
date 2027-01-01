@@ -23,8 +23,8 @@ android {
         applicationId = "io.github.dinosaurmike.orbit"
         minSdk = 28
         targetSdk = 37
-        versionCode = 5          // raise by 1 for every release
-        versionName = "0.1.4"    // what people see
+     versionCode = 6          // raise by 1 for every release
+     versionName = "0.1.5"    // what people see
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
