@@ -21,6 +21,8 @@ its moods. It is a friendly character and a natural way to talk to AI, not a tas
   *why*, settings through the `Settings` class, UI built from the shared settings components.
 * Separate verified facts from assumptions, especially for hardware and third-party APIs. Mark
   anything not yet tested on a device in `TEST_CHECKLIST.md`.
+* Write up planned features in the `docs/features/` directory as separate files using `snake_case` 
+  naming with the date prefix for sorting: `YYYYMMDD_feature_name.md` (e.g., `20270101_new_eyes.md`).
 * Soft, pleasant sounds only; nothing that stays static on screen for long (OLED burn-in).
 
 ## Repository layout
@@ -146,6 +148,15 @@ TEST_CHECKLIST.md                           everything built but not yet tested 
 * Key dependencies: CameraX, ML Kit face detection, OkHttp, Vosk + JNA (AARs), MediaPipe
   tasks-vision. R8 keep rules in `app/src/main/keepRules/rules.keep`.
 * Put `GEMINI_API_KEY=<your key>` in `local.properties` for debug builds, or paste a key in the app.
+
+### Development Lifecycle
+
+When implementing new features or fixing bugs:
+1. **Plan**: Write up the feature in `docs/features/YYYYMMDD_feature_name.md`.
+2. **Implement**: Make small, readable changes to the Kotlin source.
+3. **Test**: Add a unit test in `app/src/test/java/com/example/companion2/` to verify the logic.
+4. **Verify**: Run `./gradlew assembleDebug` to ensure the app compiles and all tests pass.
+5. **Deploy**: Flash to a device and update `TEST_CHECKLIST.md` once verified on hardware.
 
 ## Design decisions
 

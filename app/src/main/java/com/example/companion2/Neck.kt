@@ -73,6 +73,7 @@ class Neck(
     @Volatile var musicBob = 0f        // 0..1 pulse on each beat when music is playing (set by Face)
     @Volatile var musicSway = 0f       // -1..1 over each pair of beats, to sway side to side (set by Face)
     @Volatile var manualAim: Pair<Float, Float>? = null  // Neck tab: aiming at the screen by hand
+    @Volatile var isEnabled = true    // disable movement when app is backgrounded
     // What the head is doing right now, in words (shown in Settings → Device → Status)
     @Volatile var doing = ""
         private set
@@ -128,6 +129,7 @@ class Neck(
 
     // Called about 30 times a second; dt is the seconds since the last call
     fun step(dt: Float) {
+        if (!isEnabled) return
         val now = System.currentTimeMillis()
         val range = settings.panRange
         if (mood != lastMood) {
