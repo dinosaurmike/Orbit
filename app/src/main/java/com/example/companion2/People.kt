@@ -54,6 +54,9 @@ class People(private val context: Context, private val settings: Settings) {
                     .build()
                 embedder = ImageEmbedder.createFromOptions(context, options)
                 status = "Ready"
+            } catch (e: UnsatisfiedLinkError) {
+                Log.w("Orbit", "Face recognition unavailable on this CPU architecture", e)
+                status = "Face recognition isn't supported on this device (requires 64-bit ARM)"
             } catch (e: Exception) {
                 Log.e("Orbit", "Face model setup failed", e)
                 status = "Couldn't set it up: ${e.message ?: e.javaClass.simpleName}"
