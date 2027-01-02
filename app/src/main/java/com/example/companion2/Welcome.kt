@@ -81,6 +81,7 @@ fun Welcome(settings: Settings, gemini: GeminiLive, onDone: () -> Unit) {
         )
     )
     var step by remember { mutableIntStateOf(0) }
+    val upright = isUpright()
 
     MaterialTheme(colorScheme = SettingsColors) {
         Box(
@@ -88,11 +89,17 @@ fun Welcome(settings: Settings, gemini: GeminiLive, onDone: () -> Unit) {
                 .fillMaxSize()
                 .background(Brush.radialGradient(listOf(Color(0xFF0E1620), Backdrop), radius = 1400f))
         ) {
-            Row(Modifier.fillMaxSize().padding(24.dp)) {
-                // Orbit itself, looking about, while it talks you through it
-                EyePreview(settings, Modifier.weight(0.4f).fillMaxSize().clip(MaterialTheme.shapes.extraLarge))
-                Spacer(Modifier.width(32.dp))
+            Row(Modifier.fillMaxSize().roomToType().padding(24.dp)) {
+                // Orbit itself, looking about, while it talks you through it (upright: above the step)
+                if (!upright) {
+                    EyePreview(settings, Modifier.weight(0.4f).fillMaxSize().clip(MaterialTheme.shapes.extraLarge))
+                    Spacer(Modifier.width(32.dp))
+                }
                 Column(Modifier.weight(0.6f).fillMaxSize()) {
+                    if (upright) {
+                        EyePreview(settings, Modifier.fillMaxWidth().height(180.dp).clip(MaterialTheme.shapes.extraLarge))
+                        Spacer(Modifier.height(16.dp))
+                    }
                     // Progress dots, and the way out
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {

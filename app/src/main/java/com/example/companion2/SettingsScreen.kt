@@ -8,6 +8,7 @@ import android.app.Activity
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.graphics.BitmapFactory
 import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -32,6 +33,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -83,6 +85,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.abs
@@ -94,7 +97,8 @@ import kotlinx.coroutines.delay
 // ---------------- Settings screen (long-press the eyes to open) ----------------
 //
 // Layout: a side list of every section on the left (all visible at once, no hunting), and the
-// chosen section on the right, under its title and a big Back button.
+// chosen section on the right, under its title and a big Back button. With the phone held
+// upright, the sections are a row of tabs along the top instead.
 
 // Settings colors: deep near-black, soft holographic cyan, quiet gray text
 val Accent = Color(0xFF5CE1FF)
@@ -123,6 +127,15 @@ val SettingsColors = darkColorScheme(
     outline = Color(0xFF39404D),
     outlineVariant = Hairline
 )
+
+// Is the phone held upright? Settings and the welcome setup stack their parts then.
+@Composable
+fun isUpright() = LocalConfiguration.current.orientation == Configuration.ORIENTATION_PORTRAIT
+
+// Upright there's room to keep everything above the keyboard, so you can see what you type (and
+// below the camera hole). Sideways the keyboard covers most of the screen, so nothing moves.
+@Composable
+fun Modifier.roomToType() = if (isUpright()) safeDrawingPadding() else this
 
 // The sections, with a line under each title saying what's in it
 private class Section(val name: String, val about: String)
@@ -159,6 +172,7 @@ fun SettingsScreen(
 ) {
     // Opens on Orbit, or on Device if there's no key yet (that's where it goes)
     var tab by remember { mutableIntStateOf(if (gemini.hasKey()) 0 else SECTIONS.lastIndex) }
+    val upright = isUpright()
 
     MaterialTheme(colorScheme = SettingsColors) {
         Box(
@@ -166,10 +180,15 @@ fun SettingsScreen(
                 .fillMaxSize()
                 .background(Brush.verticalGradient(listOf(Color(0xFF0D0F14), Backdrop)))
         ) {
-            Row(Modifier.fillMaxSize().padding(16.dp)) {
-                SectionList(tab) { tab = it }
-                Spacer(Modifier.width(24.dp))
+            // The same layout both ways up, with only the sections in another place: that way the
+            // page stays as it was (scrolled, opened) when the phone turns
+            Row(Modifier.fillMaxSize().roomToType().padding(16.dp)) {
+                if (!upright) {
+                    SectionList(tab) { tab = it }
+                    Spacer(Modifier.width(24.dp))
+                }
                 Column(Modifier.weight(1f).fillMaxSize()) {
+                    if (upright) SectionTabs(tab) { tab = it }
                     // Title of the section, and the way back to the eyes
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f).padding(end = 16.dp)) {
@@ -177,22 +196,28 @@ fun SettingsScreen(
                                 SECTIONS[tab].name, fontSize = 28.sp, fontWeight = FontWeight.SemiBold,
                                 color = Ink, letterSpacing = (-0.3).sp
                             )
-                            Text(SECTIONS[tab].about, fontSize = 14.sp, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(
+                                SECTIONS[tab].about, fontSize = 14.sp, color = Muted,
+                                maxLines = if (upright) 2 else 1, overflow = TextOverflow.Ellipsis
+                            )
                         }
-                        BackButton(onClose)
+                        BackButton(if (upright) 112.dp else 176.dp, onClose)
                     }
                     Crossfade(targetState = tab, animationSpec = tween(180), label = "section") { shown ->
                         val name = SECTIONS[shown].name
                         if (name == "Eyes") {
-                            // Eyes: live preview on the left, options scrolling on the right
-                            Row(Modifier.fillMaxSize().padding(top = 12.dp)) {
-                                EyePreview(
-                                    settings,
-                                    Modifier.weight(0.42f).fillMaxSize().padding(bottom = 8.dp)
-                                        .clip(RoundedCornerShape(24.dp)).background(Color.Black)
-                                )
-                                Spacer(Modifier.width(20.dp))
-                                SettingsPage(Modifier.weight(0.58f)) { EyesPage(settings) }
+                            // Eyes: live preview on the left (upright: on top), options scrolling beside it
+                            val frame = Modifier.padding(bottom = 8.dp)
+                                .clip(RoundedCornerShape(24.dp)).background(Color.Black)
+                            Column(Modifier.fillMaxSize().padding(top = 12.dp)) {
+                                if (upright) EyePreview(settings, Modifier.fillMaxWidth().height(180.dp).then(frame))
+                                Row(Modifier.weight(1f)) {
+                                    if (!upright) {
+                                        EyePreview(settings, Modifier.weight(0.42f).fillMaxSize().then(frame))
+                                        Spacer(Modifier.width(20.dp))
+                                    }
+                                    SettingsPage(Modifier.weight(0.58f)) { EyesPage(settings) }
+                                }
                             }
                         } else {
                             SettingsPage(Modifier.fillMaxSize()) {
@@ -251,13 +276,49 @@ private fun SectionList(selected: Int, onSelect: (Int) -> Unit) {
     }
 }
 
+// The same sections as a row of tabs along the top, for a phone held upright
+@Composable
+private fun SectionTabs(selected: Int, onSelect: (Int) -> Unit) {
+    Row(
+        Modifier
+            .padding(bottom = 16.dp)
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(20.dp))
+            .background(Panel)
+            .border(1.dp, Hairline, RoundedCornerShape(20.dp))
+            .padding(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        SECTIONS.forEachIndexed { i, section ->
+            val on = i == selected
+            Column(
+                Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(if (on) Accent.copy(alpha = 0.12f) else Color.Transparent)
+                    .clickable { onSelect(i) }
+                    .padding(vertical = 10.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                SectionIcon(section.name, if (on) Accent else Muted)
+                Text(
+                    section.name, fontSize = 13.sp, maxLines = 1,
+                    fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal,
+                    color = if (on) Ink else Muted
+                )
+            }
+        }
+    }
+}
+
 // Back to the eyes: big and easy to hit, with a soft holographic edge
 @Composable
-private fun BackButton(onClick: () -> Unit) {
+private fun BackButton(width: Dp, onClick: () -> Unit) {
     Box(
         Modifier
             .height(56.dp)
-            .width(176.dp)
+            .width(width)
             .clip(CircleShape)
             .background(Brush.horizontalGradient(listOf(Accent.copy(alpha = 0.22f), AccentSoft.copy(alpha = 0.22f))))
             .border(1.dp, Brush.horizontalGradient(listOf(Accent, AccentSoft)), CircleShape)
@@ -679,8 +740,9 @@ fun EyeSettings(settings: Settings) {
 // overshoot, and blinking every few seconds
 @Composable
 fun EyePreview(settings: Settings, modifier: Modifier) {
+    // The real eyes always lie sideways, so the height of their screen is the shorter side
     val screenHeight = with(LocalDensity.current) {
-        LocalConfiguration.current.screenHeightDp.dp.toPx()
+        LocalConfiguration.current.let { minOf(it.screenHeightDp, it.screenWidthDp) }.dp.toPx()
     }
     var time by remember { mutableFloatStateOf(0f) }
     var lookX by remember { mutableFloatStateOf(0f) }

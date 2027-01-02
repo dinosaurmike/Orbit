@@ -65,7 +65,8 @@ TEST_CHECKLIST.md                           everything built but not yet tested 
 ## How it works
 
 ### Eyes and moods
-* Two rings on a Compose `Canvas` (offscreen layer), landscape, full screen, keep-screen-on.
+* Two rings on a Compose `Canvas` (offscreen layer), landscape, full screen, keep-screen-on. Settings
+  and the welcome setup turn with the phone (`wantedOrientation`).
   Holographic style (white core, drifting cyan/magenta fringes, glow, rainbow sheen, glint, trail,
   optional CRT scan lines with whole-pixel spacing) or classic.
 * `Mood`: IDLE, LISTENING, HEARING, THINKING, SPEAKING, DOZING, ASLEEP. A 30 Hz mood loop sets

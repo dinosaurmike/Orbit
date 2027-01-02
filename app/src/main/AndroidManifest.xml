@@ -61,6 +61,7 @@
         <activity
             android:name=".MainActivity"
             android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
             tools:ignore="DiscouragedApi"
             android:exported="true"
             android:theme="@style/Theme.Companion2"
