@@ -13,6 +13,11 @@ or say "Orby").
 - [ ] Asleep with you still there: the closed eyes (and the head, with a neck) turn slowly and sleepily toward you; the head nods gently with each breath
 - [ ] Double-tap again: wakes
 
+## Its name, in every accent
+- [ ] With the fast ear on, say "Hey Orbit" from across the room, ten times: it wakes (almost) every time.
+      Best with someone who has an accent, and with a child
+- [ ] Leave it on next to a conversation or the TV for an evening: it hardly ever wakes by mistake
+
 ## Talking
 - [ ] Say "what am I holding?" (hold something up): eyes widen, it describes it
 - [ ] Say "what's on my desk?": eyes look down; without the neck it says it can't tilt yet

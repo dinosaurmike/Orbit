@@ -1,0 +1,11 @@
+# Downloads and results
+venv/
+venv-zh/
+oww/
+voices/
+data/
+clips/
+feats/
+out*/
+texts/zh_ids.json
+*.onnx

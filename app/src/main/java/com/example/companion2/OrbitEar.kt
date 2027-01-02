@@ -11,7 +11,7 @@ import java.nio.FloatBuffer
 // A small model trained just for Orbit's own name ("Orbit", "Orby", "Or-bee"), built with
 // openWakeWord's method. Unlike the speech recognizer, it doesn't wait for a whole word to be
 // "transcribed": every 80 ms it scores the last 1.3 s of sound, so it fires the moment the
-// name ends. Runs entirely on the phone (three small ONNX models, about 3 MB, in the app).
+// name ends. Runs entirely on the phone (three small ONNX models, about 4 MB, in the app).
 //
 // The steps, every 80 ms:
 //   sound -> mel spectrogram (how loud each pitch band is, 8 new frames)
