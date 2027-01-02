@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.6 (unreleased)
+
+- The fast ear now also knows its name from German and Mandarin speakers and from higher voices, like
+  children's: with test voices it catches "Hey Orbit" 77 to 98% of the time, where it used to be 0 to
+  92% depending on the accent. About as few false alarms as before.
+
 ## 0.1.4 (2026-12-17)
 
 - Nearby Orbies (`OrbitPeers`): Orbies on the same Wi-Fi now discover each other automatically and

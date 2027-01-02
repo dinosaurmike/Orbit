@@ -1,5 +1,9 @@
 # Orbit's wake word model
 
+> The model in the app is now the second version, which also knows German and Mandarin accents and
+> higher voices: see [accents](accents/README.md). This page is how the first one was made; the second
+> builds on it.
+
 How `app/src/main/assets/wake/orbit.onnx` (the "fast ear" for *Orbit*, *Orby* and *Or-bee*) was
 made. It uses the [openWakeWord](https://github.com/dscripka/openWakeWord) method: a frozen,
 general-purpose speech embedding model, plus a tiny classifier trained only on synthetic speech.
@@ -75,7 +79,7 @@ it, and false wakes per hour. openWakeWord's validation recordings (11 hours of 
 conversation, music and noise) are split in two: the first half is extra "not Orbit" training
 data, the second half is only ever used to count false wakes.
 
-## Results (the model in the app)
+## Results (first version)
 
 | | |
 |---|---|
