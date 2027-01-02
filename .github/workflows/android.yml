@@ -156,6 +156,7 @@ jobs:
         run: rm -f "$RUNNER_TEMP/orbit-release.jks"
 
   secrets:
+    if: github.event_name != 'release'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
