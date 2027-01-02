@@ -37,6 +37,12 @@ or say "Orby").
 - [ ] (Optional) Privacy → Fine-tune → "Notice things when I arrive" on: next arrival it may
       mention something it sees (once a day)
 
+## Settings held upright
+- [ ] Long-press the eyes, then hold the phone upright: the sections move to tabs along the top; turn
+      it back and the page is where you left it
+- [ ] Press Back while holding the phone upright: the eyes lie sideways again, and still follow you
+- [ ] Hanging (GLaDOS mode): settings open the right way up for you, and the eyes turn over again after
+
 ## Device → Neck (no hardware needed)
 - [ ] Moves box: the dot follows you as you move; buttons nod / shake / droop etc.
 - [ ] Small moves in your chair: only the eyes follow, the head (dot) stays still. Lean well to one side: after a moment the head turns once, smoothly, and settles

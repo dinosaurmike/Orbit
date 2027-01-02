@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.6 (unreleased)
+
+- Settings and the first-time setup turn with the phone: hold it upright to fill them in, and the
+  page stays above the keyboard so you can see what you type. The eyes still lie sideways, and on a
+  stand nothing changes.
+
 ## 0.1.4 (2026-12-17)
 
 - Nearby Orbies (`OrbitPeers`): Orbies on the same Wi-Fi now discover each other automatically and

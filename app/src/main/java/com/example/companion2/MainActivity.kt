@@ -160,7 +160,7 @@ class MainActivity : ComponentActivity() {
         settings = Settings(this)
         // GLaDOS mode: hanging upside down, so the screen turns over (before anything is drawn;
         // needs the settings, so it comes right after them)
-        applyHanging()
+        applyOrientation()
         // The detailed log of recent conversations (Settings → Privacy), kept on the phone
         ConvoLog.init(filesDir)
         ConvoLog.enabled = settings.convoLogOn
@@ -401,7 +401,7 @@ class MainActivity : ComponentActivity() {
                 }
                 if (gemini.active) player.duck() else if (now - maybeCalledAt > 3000) player.unduck()
                 // GLaDOS mode switched on or off: turn the screen over, then the cameras
-                applyHanging()
+                applyOrientation()
                 delay(1000)
             }
         }
@@ -436,6 +436,9 @@ class MainActivity : ComponentActivity() {
                 // The phone's Back gesture also returns from settings to the eyes
                 BackHandler(enabled = showSettings) { closeSettings() }
                 BackHandler(enabled = showWelcome) { finishWelcome() }
+
+                // Settings and the welcome setup turn with the phone; the eyes lie sideways
+                LaunchedEffect(showSettings, showWelcome) { applyOrientation() }
 
                 if (showWelcome) {
                     Welcome(settings, gemini) { finishWelcome() }
@@ -798,9 +801,9 @@ class MainActivity : ComponentActivity() {
     // eyes are the right way up. The cameras learn which way up the screen is when they start, so
     // once the screen has turned, they start again (unless the back camera is busy; it restarts the
     // front camera itself when it's done). The neck turns over in Neck.send.
-    private fun applyHanging() {
-        val wanted = if (settings.glados) ActivityInfo.SCREEN_ORIENTATION_REVERSE_LANDSCAPE
-        else ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+    // The same goes for settings and the welcome setup, which turn with the phone.
+    private fun applyOrientation() {
+        val wanted = wantedOrientation(filling = showSettings || showWelcome, hanging = settings.glados)
         if (requestedOrientation != wanted) requestedOrientation = wanted
         @Suppress("DEPRECATION")
         val rotation = windowManager.defaultDisplay.rotation
@@ -1678,4 +1681,14 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+}
+
+// Which way up the screen is. The eyes always lie sideways (turned over when hanging in GLaDOS
+// mode). Settings and the welcome setup have things to type, so they turn with the phone: hold it
+// upright to fill them in; on its stand they stay sideways. It goes by the sensor and not by the
+// phone's rotation lock, which would open them upright on a phone that's lying on its side.
+fun wantedOrientation(filling: Boolean, hanging: Boolean): Int = when {
+    filling -> ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR
+    hanging -> ActivityInfo.SCREEN_ORIENTATION_REVERSE_LANDSCAPE
+    else -> ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
 }
