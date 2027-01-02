@@ -227,7 +227,7 @@ class WakeWord(private val context: Context, private val settings: Settings) {
         stopTraining()
         myVoiceFolder.deleteRecursively()  // new takes replace the old ones
         trainingEar = fresh
-        return VoiceTraining(myVoiceFolder).also { training = it }
+        return VoiceTraining(myVoiceFolder, nameToTeach(settings.wakePhrase)).also { training = it }
     }
 
     fun stopTraining() {

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.6 (unreleased)
+
+- Teach it your voice: when your takes score low, the advice is now "Hey Orbit" or the speech
+  recognizer. Before, it could ask you to say "Orbit" and then suggest "Orbit".
+
 ## 0.1.4 (2026-12-17)
 
 - Nearby Orbies (`OrbitPeers`): Orbies on the same Wi-Fi now discover each other automatically and

@@ -12,7 +12,19 @@ const val STANDARD_EAR_THRESHOLD = 0.5f
 const val LOWEST_EAR_THRESHOLD = 0.3f
 const val TRAINING_TAKES = 10
 
-class VoiceTraining(private val folder: File) {
+// The name you're asked to say: the first wake word in settings ("orbit, orby" -> "Orbit")
+fun nameToTeach(wakePhrase: String) =
+    wakePhrase.split(",").first().trim().replaceFirstChar { it.uppercase() }
+
+// What to try when many takes scored low. Never the word you've just been saying: a "Hey" in front
+// gives the ear more to go on (in its own tests: 84% caught, against 79% for all names together).
+fun lowScoreAdvice(taught: String) =
+    " Some of your takes still scored low: try \"Hey Orbit\"" +
+        (if (taught.equals("Orbit", ignoreCase = true)) "" else " instead of \"$taught\"") +
+        ", a little more slowly and clearly. If that doesn't help, turn off the fast ear above: the " +
+        "speech recognizer is slower, but knows more ways of saying it."
+
+class VoiceTraining(private val folder: File, private val taught: String = "Orbit") {
     @Volatile var ready = false        // the ear has warmed up (about 2 seconds): say it now
     @Volatile var takes = 0
     @Volatile var lastScore = 0f       // how sure the ear was about the last take
@@ -89,10 +101,7 @@ class VoiceTraining(private val folder: File) {
             after > before ->
                 "Before: it would have caught $before of ${scores.size}. Now: $after of ${scores.size}."
             else -> "It caught $after of ${scores.size}. Your setting is now as sensitive as is safe."
-        } + if (scores.count { it < LOWEST_EAR_THRESHOLD } >= 3) {
-            " Some of your takes still scored low: try saying it a little more slowly and clearly, " +
-                "or use \"Orbit\", which it recognizes best."
-        } else ""
+        } + if (scores.count { it < LOWEST_EAR_THRESHOLD } >= 3) lowScoreAdvice(taught) else ""
         done = true
     }
 
