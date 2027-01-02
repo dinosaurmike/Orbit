@@ -1195,7 +1195,7 @@ fun LearnMyVoice(settings: Settings, wake: WakeWord, name: String) {
     val custom = settings.earThreshold < STANDARD_EAR_THRESHOLD
     SettingTitle(
         "Teach it your voice",
-        "Say \"${settings.wakePhrase.split(",").first().trim().replaceFirstChar { it.uppercase() }}\" " +
+        "Say \"${nameToTeach(settings.wakePhrase)}\" " +
             "$TRAINING_TAKES times, pausing between each, and $name learns how your voice sounds to its " +
             "ear. The recordings stay on this phone." +
             if (custom) " Now set for your voice." else ""

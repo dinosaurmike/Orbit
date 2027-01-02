@@ -60,6 +60,19 @@ class VoiceTrainingTest {
     }
 
     @Test
+    fun theAdviceIsNeverTheWordYouJustSaid() {
+        assertEquals("Orbit", nameToTeach("orbit, orby"))
+        assertEquals("Orby", nameToTeach(" orby "))
+        // It used to say "use \"Orbit\"" after asking for "Orbit" ten times
+        val t = VoiceTraining(Files.createTempDirectory("myvoice").toFile(), "Orbit")
+        t.feed(chunk(false), 0f)
+        repeat(10) { say(t, 0.01f) }
+        assertTrue(t.result, t.result.contains("try \"Hey Orbit\", a little"))
+        assertFalse(t.result, t.result.contains("instead of"))
+        assertTrue(lowScoreAdvice("Orby").contains("try \"Hey Orbit\" instead of \"Orby\""))
+    }
+
+    @Test
     fun shortClicksArentTakes() {
         val t = VoiceTraining(Files.createTempDirectory("myvoice").toFile())
         t.feed(chunk(false), 0f)
